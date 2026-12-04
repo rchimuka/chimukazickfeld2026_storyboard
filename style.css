@@ -1419,3 +1419,52 @@ strong {
 .glossary-chip { background: var(--grey-900); }
 .term { color: var(--negative); border-bottom-color: var(--negative); }
 .kicker, .step-number { color: var(--positive); }
+
+
+/* ==========================================================
+   BACKGROUND PHOTOS
+   ========================================================== */
+
+/* faded forest behind every cream area — fixed, so it drifts gently as you scroll */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+
+  background: url("images/forest-path.jpg") center / cover no-repeat;
+
+  opacity: 0.14;
+  filter: grayscale(25%);
+  pointer-events: none;
+}
+
+/* let the forest show through the cream surfaces */
+.panel-white,
+.content-panel { background: transparent; }
+
+.content-panel-highlight { background: transparent; }
+
+.sticky-visual:not(.sticky-visual-dark) { background: rgba(241, 239, 228, 0.55); }
+
+.scroll-steps { background: rgba(250, 249, 244, 0.6); }
+
+/* full photos behind slides 2 and 3 */
+.panel-photo { isolation: isolate; }
+
+.panel-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background-image: var(--photo);
+  background-size: cover;
+  background-position: center;
+
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.panel-emit::before { filter: grayscale(40%); }
+.panel-remove::before { opacity: 0.2; }
