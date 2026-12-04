@@ -445,3 +445,85 @@ if (glossaryChip && glossaryPanel) {
     });
 
 }
+
+
+
+/* ==========================================================
+   UPGRADES
+   ========================================================== */
+
+{
+
+  const reduceMotion =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+  /* ---------- reading progress ---------- */
+
+  const progressFill = document.getElementById("progressFill");
+
+  function updateProgress() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? window.scrollY / max : 0;
+    if (progressFill) progressFill.style.transform = `scaleX(${p})`;
+  }
+
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
+
+
+  /* ---------- count-up numbers ---------- */
+
+  function formatNumber(v, dec) {
+    const s = Math.abs(v).toFixed(dec);
+    return v < 0 ? "−" + s : s;
+  }
+
+  function countUp(el) {
+    const target = parseFloat(el.dataset.count);
+    const dec = parseInt(el.dataset.dec || "0", 10);
+    if (reduceMotion) { el.textContent = formatNumber(target, dec); return; }
+
+    const start = performance.now();
+    const dur = 1200;
+
+    function tick(now) {
+      const k = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - k, 3);
+      el.textContent = formatNumber(target * eased, dec);
+      if (k < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        countUp(entry.target);
+        countObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.6 });
+
+  document.querySelectorAll("[data-count]").forEach((el) => {
+    countObserver.observe(el);
+  });
+
+
+  /* ---------- TCRE bars grow when the section arrives ---------- */
+
+  const tcreSection = document.querySelector(".tcre-scrolly");
+
+  if (tcreSection) {
+    const tcreObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          tcreSection.classList.add("in-view");
+          tcreObserver.disconnect();
+        }
+      });
+    }, { rootMargin: "0px 0px -40% 0px", threshold: 0 });
+    tcreObserver.observe(tcreSection);
+  }
+
+}

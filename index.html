@@ -31,6 +31,8 @@
 
 <body>
 
+  <div class="progress" aria-hidden="true"><span id="progressFill"></span></div>
+
   <main>
 
 
@@ -55,7 +57,7 @@
 
       </div>
 
-      <div class="scroll-cue">↓ Scroll to explore</div>
+      <div class="scroll-cue"><span class="cue-arrow">↓</span> Scroll to explore</div>
 
     </section>
 
@@ -65,8 +67,8 @@
          02 — BACKGROUND I: EMITTING
          ============================================================ -->
 
-    <section class="panel panel-grey reveal">
-      <div class="panel-copy">
+    <section class="panel panel-grey panel-emit">
+      <div class="panel-copy reveal">
         <p class="kicker">For most of recent history</p>
         <h2>we have added CO₂ to the atmosphere.</h2>
       </div>
@@ -78,8 +80,8 @@
          03 — BACKGROUND II: REMOVING
          ============================================================ -->
 
-    <section class="panel panel-blue-light reveal">
-      <div class="panel-copy">
+    <section class="panel panel-blue-light panel-remove">
+      <div class="panel-copy reveal">
         <p class="kicker">But pathways to limit warming below 1.5 or 2°C below preindustrial levels require</p>
         <h2>removing CO₂ from the atmosphere.</h2>
       </div>
@@ -372,17 +374,19 @@
 
         <div class="feedback-col">
           <p class="feedback-side">Increasing CO₂</p>
-          <p class="feedback-number">1.03</p>
+          <p class="feedback-number" data-count="1.03" data-dec="2">1.03</p>
           <p class="feedback-unit">GtC / ppm</p>
         </div>
 
         <div class="feedback-col feedback-col-neg">
           <p class="feedback-side">Decreasing CO₂</p>
-          <p class="feedback-number">1.60</p>
+          <p class="feedback-number" data-count="1.60" data-dec="2">1.60</p>
           <p class="feedback-unit">GtC / ppm</p>
         </div>
 
       </div>
+
+      <p class="delta-callout"><strong>≈55% stronger</strong> when CO₂ is falling</p>
 
       <p class="plain-language">
         In plain terms: removing CO₂ from the air leads to more carbon
@@ -415,8 +419,8 @@
             <p class="bar-group-label light">Land</p>
             <div class="bar-axis">
               <span class="bar-zero light"></span>
-              <div class="bar-fill layer dir-down" data-layer="land2" style="--h:122px; left:8px; width:38px; background:var(--blue-600);"></div>
-              <div class="bar-fill layer dir-up bar-neg" data-layer="land2" style="--h:140px; left:56px; width:38px; background:var(--grey-500);"></div>
+              <div class="bar-fill layer dir-down" data-layer="land2" style="--h:122px; left:8px; width:38px; "></div>
+              <div class="bar-fill layer dir-up bar-neg" data-layer="land2" style="--h:140px; left:56px; width:38px;"></div>
               <div class="bar-mirror layer dir-up light" data-layer="land2-mirror" style="--h:122px; left:56px; width:38px;"></div>
               <div class="bar-shade layer light" data-layer="land2-shade" style="left:56px; width:38px; bottom:272px; height:18px;"></div>
               <span class="bar-value bar-value-down light layer" data-layer="land2" style="top:280px; left:8px; width:38px;">−90.1</span>
@@ -428,8 +432,8 @@
             <p class="bar-group-label light">Ocean</p>
             <div class="bar-axis">
               <span class="bar-zero light"></span>
-              <div class="bar-fill layer dir-down" data-layer="ocean2" style="--h:3px; left:8px; width:38px; background:var(--blue-600);"></div>
-              <div class="bar-fill layer dir-up bar-neg" data-layer="ocean2" style="--h:2px; left:56px; width:38px; background:var(--grey-500);"></div>
+              <div class="bar-fill layer dir-down" data-layer="ocean2" style="--h:3px; left:8px; width:38px; "></div>
+              <div class="bar-fill layer dir-up bar-neg" data-layer="ocean2" style="--h:2px; left:56px; width:38px;"></div>
               <div class="bar-mirror layer dir-up light" data-layer="ocean2-mirror" style="--h:3px; left:56px; width:38px;"></div>
               <div class="bar-shade layer light" data-layer="ocean2-shade" style="left:56px; width:38px; bottom:152px; height:1px;"></div>
               <span class="bar-value bar-value-down light layer" data-layer="ocean2" style="top:161px; left:8px; width:38px;">−2</span>
@@ -517,17 +521,19 @@
 
         <div class="feedback-col">
           <p class="feedback-side">Warming</p>
-          <p class="feedback-number">−90</p>
+          <p class="feedback-number" data-count="-90" data-dec="0">−90</p>
           <p class="feedback-unit">GtC / °C</p>
         </div>
 
         <div class="feedback-col feedback-col-neg">
           <p class="feedback-side">Cooling</p>
-          <p class="feedback-number">−71</p>
+          <p class="feedback-number" data-count="-71" data-dec="0">−71</p>
           <p class="feedback-unit">GtC / °C</p>
         </div>
 
       </div>
+
+      <p class="delta-callout"><strong>≈27% stronger</strong> when the planet is warming</p>
 
       <p class="plain-language">
         In plain terms: land and ocean carbon stocks react more strongly
@@ -573,7 +579,7 @@
 
           <div class="tcre-col">
             <p class="tcre-tag">Positive emissions</p>
-            <p class="tcre-number tcre-warm">1.35</p>
+            <p class="tcre-number tcre-warm" data-count="1.35" data-dec="2">1.35</p>
             <p class="tcre-unit">°C / trillion tonnes carbon</p>
           </div>
 
@@ -581,11 +587,18 @@
 
           <div class="tcre-col">
             <p class="tcre-tag">Negative emissions</p>
-            <p class="tcre-number tcre-cool">1.63</p>
+            <p class="tcre-number tcre-cool" data-count="1.63" data-dec="2">1.63</p>
             <p class="tcre-unit">°C / trillion tonnes carbon</p>
           </div>
 
         </div>
+
+        <div class="tcre-bars" aria-hidden="true">
+          <div class="tcre-bar"><span class="tcre-bar-fill warm" style="--w:82.8%"></span></div>
+          <div class="tcre-bar"><span class="tcre-bar-fill cool" style="--w:100%"></span></div>
+        </div>
+
+        <p class="tcre-delta">Each tonne removed cools <strong>≈21% more</strong> than each tonne emitted warms.</p>
 
       </div>
 
