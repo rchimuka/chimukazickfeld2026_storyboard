@@ -1470,8 +1470,8 @@ body::before {
 .panel-remove::before { opacity: 0.2; }
 
 
-/* hero question line: same deep green as the research-question panel */
-.hero-copy .accent { color: var(--grey-900); }
+/* hero question line: deep forest green, bold */
+.hero-copy .accent { color: #2f5d3a; font-weight: 700; }
 
 /* glossary terms that wrap onto two lines stay left-aligned */
 .term {
