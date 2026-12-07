@@ -1445,7 +1445,7 @@ body::before {
 
 .content-panel-highlight { background: transparent; }
 
-.sticky-visual:not(.sticky-visual-dark) { background: rgba(241, 239, 228, 0.55); }
+.sticky-visual:not(.sticky-visual-dark) { background: var(--grey-50); }  /* Fig. 1 and Fig. 3: solid */
 
 .scroll-steps { background: rgba(250, 249, 244, 0.6); }
 
@@ -1468,3 +1468,15 @@ body::before {
 
 .panel-emit::before { filter: grayscale(40%); }
 .panel-remove::before { opacity: 0.2; }
+
+
+/* hero question line: same deep green as the research-question panel */
+.hero-copy .accent { color: var(--grey-900); }
+
+/* glossary terms that wrap onto two lines stay left-aligned */
+.term {
+  text-align: left;
+  border-bottom: none;
+  text-decoration: underline dotted 2px;
+  text-underline-offset: 0.18em;
+}
