@@ -14,6 +14,18 @@
     content="Can removing CO2 cancel out the effects of emitting it? An interactive walkthrough of asymmetry in carbon cycle feedbacks under positive and negative CO2 emissions."
   >
 
+  <!-- link previews (LinkedIn, Facebook, X, Slack, iMessage) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rchimuka.github.io/chimukazickfeld2026_storyboard/">
+  <meta property="og:title" content="Can Removing CO₂ Undo Emitting It?">
+  <meta property="og:description" content="An interactive walkthrough of asymmetry in carbon cycle feedbacks under positive and negative CO₂ emissions. Chimuka &amp; Zickfeld, Biogeosciences 2026.">
+  <meta property="og:image" content="https://rchimuka.github.io/chimukazickfeld2026_storyboard/images/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="What happens to climate and carbon stocks when CO₂ levels decline?">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="artifact-thumbnail" href="images/og-preview.jpg">
+
   <title>
     Can We Undo Carbon? | Chimuka & Zickfeld
   </title>
@@ -54,6 +66,8 @@
         </p>
 
         <p class="byline">Chimuka &amp; Zickfeld · Biogeosciences · 2026</p>
+
+        <button class="play-start" id="playStart" type="button">▶ Play the story</button>
 
       </div>
 
@@ -736,6 +750,10 @@
   <!-- ============================================================
        GLOSSARY PANEL
        ============================================================ -->
+
+  <button class="autoplay-chip" id="autoplayChip" type="button" aria-pressed="false">
+    <span class="ap-icon" aria-hidden="true">▶</span> <span class="ap-label">Auto-play</span>
+  </button>
 
   <button class="glossary-chip" id="glossaryChip" type="button" aria-expanded="false" aria-controls="glossaryPanel">
     <span>?</span> Glossary
