@@ -1480,3 +1480,208 @@ body::before {
   text-decoration: underline dotted 2px;
   text-underline-offset: 0.18em;
 }
+
+
+/* ==========================================================
+   BAR CHART KEY (Figs. 3 and 4)
+   ========================================================== */
+
+.bar-dir {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  height: 300px;
+  margin-top: 34px;      /* lines up with the bar area under the Land/Ocean labels */
+  padding: 6px 0;
+
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: right;
+
+  color: var(--grey-500);
+}
+
+.bar-dir.light { color: rgba(255, 255, 255, 0.55); }
+
+.bar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+
+  margin-top: 26px;
+
+  font-size: 0.85rem;
+  color: var(--grey-700);
+}
+
+.bar-legend.light { color: rgba(255, 255, 255, 0.8); }
+
+.bar-legend span { display: inline-flex; align-items: center; gap: 7px; }
+
+.sw {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+}
+
+.sw-warm { background: var(--positive); }
+.sw-cool { background: var(--negative); }
+.sw-mirror { border: 1.5px dashed var(--grey-400); }
+
+.bar-legend.light .sw-warm { background: #f08a5d; }
+.bar-legend.light .sw-cool { background: #6fb0e6; }
+.bar-legend.light .sw-mirror { border-color: rgba(255, 255, 255, 0.6); }
+
+@media (max-width: 800px) {
+  .bar-dir { font-size: 0.68rem; }
+  .bar-legend { font-size: 0.78rem; }
+}
+
+
+/* ==========================================================
+   FIXES — stray paragraph margins on big numbers
+   ========================================================== */
+
+.tcre-number,
+.feedback-number,
+.tcre-tag,
+.tcre-unit,
+.feedback-side,
+.feedback-unit { margin-bottom: 0; }
+
+.tcre-vs { margin: 0; }
+
+
+
+/* ==========================================================
+   AUTO-PLAY
+   ========================================================== */
+
+.play-start {
+  margin-top: 30px;
+  padding: 12px 22px;
+
+  border: none;
+  border-radius: 999px;
+
+  background: #2f5d3a;
+  color: #fff;
+
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.play-start:hover { background: #24492d; }
+
+.autoplay-chip {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 40;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  min-height: 44px;
+  padding: 11px 18px;
+
+  border: none;
+  border-radius: 4px;
+
+  background: var(--grey-900);
+  color: var(--white);
+
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.autoplay-chip[aria-pressed="true"] { background: #2f5d3a; }
+
+.play-start:focus-visible,
+.autoplay-chip:focus-visible,
+.glossary-chip:focus-visible {
+  outline: 3px solid var(--negative);
+  outline-offset: 3px;
+}
+
+
+
+/* ==========================================================
+   MOBILE — figure pinned at top, text scrolls underneath it
+   ========================================================== */
+
+@media (max-width: 800px) {
+
+  .sticky-visual {
+    z-index: 3;
+    height: 56vh;
+    height: 56svh;
+    padding: 56px 16px 12px;
+    justify-content: flex-start;
+    box-shadow: 0 8px 18px rgba(20, 24, 18, 0.12);
+  }
+
+  .visual-label { margin-bottom: 10px; font-size: 0.72rem; text-align: center; }
+
+  .trace-svg { max-height: 34svh; }
+
+  /* the step text already says this, and space is tight */
+  .scrolly-caption { display: none; }
+
+  .bar-diagram { zoom: 0.72; gap: 36px; }
+  .bar-axis { width: 110px; }
+  .bar-legend { margin-top: 12px; font-size: 0.74rem; gap: 6px 14px; }
+
+  .scroll-steps {
+    z-index: 1;
+    padding: 4vh 22px 45vh;
+    background: var(--white);
+  }
+
+  .scroll-step {
+    min-height: 34vh;
+    margin-bottom: 8vh;
+    padding: 22px 0;
+    justify-content: flex-start;
+  }
+
+  .scroll-step.active { transform: none; }
+
+  .scroll-step p:not(.step-number) { font-size: 1rem; }
+
+  /* TCRE: side by side, smaller, fits the pinned area */
+  .tcre-readout { flex-direction: row; gap: 14px; align-items: flex-end; }
+  .tcre-number { font-size: 2.6rem; margin-top: 6px; }
+  .tcre-tag { font-size: 0.72rem; }
+  .tcre-unit { font-size: 0.66rem; }
+  .tcre-vs { font-size: 0.8rem; padding-bottom: 1.6rem; }
+  .tcre-bars { margin-top: 22px; }
+  .tcre-delta { margin-top: 14px; font-size: 0.92rem; }
+
+  .content-panel { padding-top: 80px; padding-bottom: 80px; }
+
+  .glossary-chip,
+  .autoplay-chip {
+    bottom: max(14px, env(safe-area-inset-bottom));
+    padding: 10px 14px;
+  }
+
+  .autoplay-chip { left: 12px; }
+}
+
+/* line-chart text is in SVG units, so it shrinks with the chart on phones */
+@media (max-width: 800px) {
+  .svg-label { font-size: 40px; }
+  .svg-tick { font-size: 30px; }
+  .label-ghost { display: none; }
+}

@@ -1,3 +1,9 @@
+/* Where a step counts as "being read": the middle of the screen on
+   desktop; on phones, the lower part, below the pinned figure. */
+const IS_MOBILE = window.matchMedia("(max-width: 800px)").matches;
+const STEP_BAND = IS_MOBILE ? "-60% 0px -10% 0px" : "-35% 0px -35% 0px";
+
+
 /* ==========================================================
    SCROLL REVEALS
    ========================================================== */
@@ -177,7 +183,7 @@ function initLayeredScrolly(section) {
 
       {
         rootMargin:
-          "-35% 0px -35% 0px",
+          STEP_BAND,
 
         threshold: 0
       }
@@ -241,7 +247,7 @@ document
 
         {
           rootMargin:
-            "-35% 0px -35% 0px",
+            STEP_BAND,
 
           threshold: 0
         }
@@ -525,5 +531,136 @@ if (glossaryChip && glossaryPanel) {
     }, { rootMargin: "0px 0px -40% 0px", threshold: 0 });
     tcreObserver.observe(tcreSection);
   }
+
+}
+
+
+
+/* ==========================================================
+   AUTO-PLAY — moves through the story at a reading pace.
+   Pauses on any scroll, swipe or key press by the reader.
+   ========================================================== */
+
+{
+
+  const chip = document.getElementById("autoplayChip");
+  const startBtn = document.getElementById("playStart");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const stops = Array.from(
+    document.querySelectorAll(
+      "main > section.panel, main > section.content-panel, .glossary-zone > section.content-panel, .scroll-step, main > footer"
+    )
+  );
+
+  let playing = false;
+  let timer = null;
+  let anim = null;
+  let index = 0;
+
+  function wordsIn(el) {
+    return (el.innerText || "").trim().split(/\s+/).filter(Boolean).length;
+  }
+
+  // about 200 words a minute, plus time to look at the figure
+  function readTime(el) {
+    const base = el.classList.contains("scroll-step") ? 2500 : 2000;
+    return Math.min(28000, Math.max(3500, base + wordsIn(el) * 300));
+  }
+
+  // where the page should sit so this stop is the one being read
+  function targetY(el) {
+    const r = el.getBoundingClientRect();
+    const top = r.top + window.scrollY;
+    const vh = window.innerHeight;
+
+    if (el.classList.contains("scroll-step")) {
+      const anchor = IS_MOBILE ? 0.62 : 0.5;          // inside the trigger band
+      const inner = el.querySelector("h3") || el;
+      const ir = inner.getBoundingClientRect();
+      return ir.top + window.scrollY - vh * anchor + 20;
+    }
+
+    if (el.classList.contains("panel")) return top;   // full-screen panels: align top
+
+    return top + r.height / 2 - vh / 2;               // centre everything else
+  }
+
+  function scrollToY(y, done) {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    y = Math.max(0, Math.min(max, y));
+
+    if (reduce) { window.scrollTo(0, y); done(); return; }
+
+    const from = window.scrollY;
+    const dist = y - from;
+    const dur = Math.min(1800, 500 + Math.abs(dist) * 0.6);
+    const t0 = performance.now();
+
+    function frame(now) {
+      if (!playing) return;
+      const k = Math.min(1, (now - t0) / dur);
+      const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      window.scrollTo(0, from + dist * e);
+      if (k < 1) anim = requestAnimationFrame(frame);
+      else done();
+    }
+    anim = requestAnimationFrame(frame);
+  }
+
+  function next() {
+    if (!playing) return;
+    if (index >= stops.length) { stop(); return; }
+
+    const el = stops[index];
+    scrollToY(targetY(el), () => {
+      timer = setTimeout(() => { index += 1; next(); }, readTime(el));
+    });
+  }
+
+  function setUI() {
+    chip.setAttribute("aria-pressed", String(playing));
+    chip.querySelector(".ap-icon").textContent = playing ? "❚❚" : "▶";
+    chip.querySelector(".ap-label").textContent = playing ? "Pause" : "Auto-play";
+  }
+
+  function start(fromTop) {
+    if (fromTop) {
+      index = 0;
+    } else {
+      // pick up from wherever the reader is now
+      const y = window.scrollY + window.innerHeight * 0.3;
+      index = stops.findIndex((el) => el.getBoundingClientRect().top + window.scrollY >= y - 40);
+      if (index < 0) index = 0;
+    }
+    playing = true;
+    setUI();
+    next();
+  }
+
+  function stop() {
+    playing = false;
+    clearTimeout(timer);
+    cancelAnimationFrame(anim);
+    setUI();
+  }
+
+  if (chip) {
+    chip.addEventListener("click", () => (playing ? stop() : start(false)));
+  }
+
+  if (startBtn) {
+    startBtn.addEventListener("click", () => { index = 1; playing = true; setUI(); next(); });
+  }
+
+  // the reader takes over: pause
+  ["wheel", "touchstart"].forEach((type) =>
+    window.addEventListener(type, () => { if (playing) stop(); }, { passive: true })
+  );
+
+  window.addEventListener("keydown", (e) => {
+    if (!playing) return;
+    if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " ", "Escape"].includes(e.key)) stop();
+  });
 
 }
