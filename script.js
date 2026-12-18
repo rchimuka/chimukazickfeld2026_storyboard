@@ -575,10 +575,13 @@ if (glossaryChip && glossaryPanel) {
     const vh = window.innerHeight;
 
     if (el.classList.contains("scroll-step")) {
-      const anchor = IS_MOBILE ? 0.62 : 0.5;          // inside the trigger band
+      if (IS_MOBILE) {
+        // whole step sits just below the pinned figure, inside the "being read" band
+        return top - vh * 0.57;
+      }
       const inner = el.querySelector("h3") || el;
       const ir = inner.getBoundingClientRect();
-      return ir.top + window.scrollY - vh * anchor + 20;
+      return ir.top + window.scrollY - vh * 0.5 + 20;
     }
 
     if (el.classList.contains("panel")) return top;   // full-screen panels: align top
@@ -586,11 +589,30 @@ if (glossaryChip && glossaryPanel) {
     return top + r.height / 2 - vh / 2;               // centre everything else
   }
 
+  // the page uses CSS smooth scrolling; auto-play must move exactly, or phones drift
+  function jump(y) {
+    window.scrollTo({ top: y, left: 0, behavior: "instant" });
+  }
+
+  // wait until the step is actually lit up; nudge the page if it isn't
+  function whenActive(el, cb) {
+    if (!el.classList.contains("scroll-step")) { cb(); return; }
+    let tries = 0;
+    (function check() {
+      if (!playing) return;
+      if (el.classList.contains("active")) { setTimeout(cb, 450); return; }  // let the fade-in finish
+      tries += 1;
+      if (tries > 12) { cb(); return; }
+      if (tries % 3 === 0) jump(window.scrollY + window.innerHeight * 0.04);
+      setTimeout(check, 120);
+    })();
+  }
+
   function scrollToY(y, done) {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     y = Math.max(0, Math.min(max, y));
 
-    if (reduce) { window.scrollTo(0, y); done(); return; }
+    if (reduce) { jump(y); done(); return; }
 
     const from = window.scrollY;
     const dist = y - from;
@@ -601,7 +623,7 @@ if (glossaryChip && glossaryPanel) {
       if (!playing) return;
       const k = Math.min(1, (now - t0) / dur);
       const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-      window.scrollTo(0, from + dist * e);
+      jump(from + dist * e);
       if (k < 1) anim = requestAnimationFrame(frame);
       else done();
     }
@@ -614,7 +636,9 @@ if (glossaryChip && glossaryPanel) {
 
     const el = stops[index];
     scrollToY(targetY(el), () => {
-      timer = setTimeout(() => { index += 1; next(); }, readTime(el));
+      whenActive(el, () => {
+        timer = setTimeout(() => { index += 1; next(); }, readTime(el));
+      });
     });
   }
 
